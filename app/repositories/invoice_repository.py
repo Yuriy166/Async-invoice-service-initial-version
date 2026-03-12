@@ -1,6 +1,8 @@
-from typing import Optional
-from sqlalchemy.ext.asyncio import AsyncSession
+from decimal import Decimal
+
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.invoice import Invoice
 from app.repositories.base_repository import BaseRepository
 
@@ -9,7 +11,7 @@ class InvoiceRepository(BaseRepository[Invoice]):
     def __init__(self, session: AsyncSession):
         super().__init__(Invoice, session)
 
-    async def get_by_request_id(self, request_id: str) -> Optional[Invoice]:
+    async def get_by_request_id(self, request_id: str) -> Invoice | None:
         result = await self.session.execute(
             select(Invoice).where(Invoice.request_id == request_id)
         )
@@ -19,11 +21,11 @@ class InvoiceRepository(BaseRepository[Invoice]):
         self,
         request_id: str,
         user_id: int,
-        amount: float,
+        amount: Decimal,
         currency: str,
-        converted_amount: float,
+        converted_amount: Decimal,
         converted_currency: str,
-        payload: Optional[dict] = None,
+        payload: dict | None = None,
     ) -> Invoice:
         invoice = Invoice(
             request_id=request_id,

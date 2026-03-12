@@ -1,8 +1,10 @@
-from typing import Optional
 from datetime import date
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from decimal import Decimal
+
+from sqlalchemy import and_, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.fx_rate import FxRate
 from app.repositories.base_repository import BaseRepository
 
@@ -13,7 +15,7 @@ class FxRateRepository(BaseRepository[FxRate]):
 
     async def get_rate(
         self, base_currency: str, quote_currency: str, as_of_date: date
-    ) -> Optional[FxRate]:
+    ) -> FxRate | None:
         result = await self.session.execute(
             select(FxRate).where(
                 and_(
@@ -27,7 +29,7 @@ class FxRateRepository(BaseRepository[FxRate]):
 
     async def get_latest_rate(
         self, base_currency: str, quote_currency: str
-    ) -> Optional[FxRate]:
+    ) -> FxRate | None:
         result = await self.session.execute(
             select(FxRate)
             .where(
@@ -45,9 +47,9 @@ class FxRateRepository(BaseRepository[FxRate]):
         self,
         base_currency: str,
         quote_currency: str,
-        rate: float,
+        rate: Decimal,
         as_of_date: date,
-        source: Optional[str] = None,
+        source: str | None = None,
     ) -> FxRate:
         stmt = (
             insert(FxRate)

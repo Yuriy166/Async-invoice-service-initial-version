@@ -76,7 +76,9 @@ poetry run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 ## API Endpoints
 
-### POST /invoices
+Все API-эндпоинты под префиксом `/api`.
+
+### POST /api/invoices
 
 Создание инвойса с конвертацией валюты.
 
@@ -109,7 +111,7 @@ poetry run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 }
 ```
 
-### GET /mock/rates
+### GET /api/mock/rates
 
 Mock endpoint для получения валютных курсов (для тестирования).
 
@@ -141,12 +143,17 @@ poetry run pytest
 poetry run pytest --cov=app --cov-report=html
 ```
 
+### Health и readiness
+
+- `GET /health` — liveness (процесс жив).
+- `GET /ready` — readiness (БД доступна, приложение готово к трафику).
+
 ## Примеры запросов
 
 ### Создание инвойса
 
 ```bash
-curl -X POST http://localhost:8000/invoices \
+curl -X POST http://localhost:8000/api/invoices \
   -H "Content-Type: application/json" \
   -d '{
     "request_id": "req-123",
@@ -161,7 +168,7 @@ curl -X POST http://localhost:8000/invoices \
 ### Получение mock курсов
 
 ```bash
-curl http://localhost:8000/mock/rates
+curl http://localhost:8000/api/mock/rates
 ```
 
 ## Разработка

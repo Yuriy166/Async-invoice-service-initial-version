@@ -1,5 +1,3 @@
-from typing import Optional
-
 from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
@@ -12,9 +10,9 @@ class Settings(BaseSettings):
 
     # Всегда берём строку подключения только из переменной окружения DATABASE_URL (.env)
     database_url: str
-    telegram_bot_token: Optional[str] = None
-    telegram_chat_id: Optional[str] = None
-    fx_rates_api_url: str = "http://localhost:8000/mock/rates"
+    telegram_bot_token: str | None = None
+    telegram_chat_id: str | None = None
+    fx_rates_api_url: str = "http://localhost:8000/api/mock/rates"
 
     model_config = ConfigDict(
         env_file=".env",

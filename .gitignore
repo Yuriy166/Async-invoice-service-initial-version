@@ -25,6 +25,7 @@ wheels/
 
 # Poetry
 poetry.lock
+.venv/
 
 # Environment
 .env
@@ -33,6 +34,7 @@ poetry.lock
 # IDE
 .vscode/
 .idea/
+.DS_Store
 *.swp
 *.swo
 *~

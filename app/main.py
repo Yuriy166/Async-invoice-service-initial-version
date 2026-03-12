@@ -1,5 +1,6 @@
-from fastapi import FastAPI
 from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
 from app.api import invoices_router, mock_router
 from app.tasks import start_fx_rate_scheduler
 import logging
@@ -26,8 +27,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-app.include_router(invoices_router, tags=["invoices"])
-app.include_router(mock_router, tags=["mock"])
+# Все публичные API под префиксом /api (удобно для версионирования: /api/v1)
+app.include_router(invoices_router, prefix="/api", tags=["invoices"])
+app.include_router(mock_router, prefix="/api", tags=["mock"])
 
 
 @app.get("/")

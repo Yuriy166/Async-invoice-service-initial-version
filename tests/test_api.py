@@ -5,7 +5,7 @@ import pytest
 async def test_create_invoice_api(client, db_session, sample_user, sample_fx_rate):
     """Тест API создания инвойса"""
     response = await client.post(
-        "/invoices",
+        "/api/invoices",
         json={
             "request_id": "api-test-123",
             "user_id": 1,
@@ -30,7 +30,7 @@ async def test_create_invoice_api(client, db_session, sample_user, sample_fx_rat
 @pytest.mark.asyncio
 async def test_mock_rates_api(client):
     """Тест mock API для получения курсов"""
-    response = await client.get("/mock/rates")
+    response = await client.get("/api/mock/rates")
     
     assert response.status_code == 200
     data = response.json()

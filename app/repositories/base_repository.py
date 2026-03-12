@@ -1,4 +1,4 @@
-from typing import Generic, TypeVar, Type, Optional, List
+from typing import Generic, TypeVar, Type, List
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, delete
 from sqlalchemy.exc import IntegrityError
@@ -12,7 +12,7 @@ class BaseRepository(Generic[ModelType]):
         self.model = model
         self.session = session
 
-    async def get_by_id(self, id: int) -> Optional[ModelType]:
+    async def get_by_id(self, id: int) -> ModelType | None:
         result = await self.session.execute(select(self.model).where(self.model.id == id))
         return result.scalar_one_or_none()
 
@@ -33,7 +33,7 @@ class BaseRepository(Generic[ModelType]):
             await self.session.rollback()
             raise
 
-    async def update(self, id: int, **kwargs) -> Optional[ModelType]:
+    async def update(self, id: int, **kwargs) -> ModelType | None:
         await self.session.execute(
             update(self.model).where(self.model.id == id).values(**kwargs)
         )
